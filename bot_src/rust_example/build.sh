@@ -1,3 +1,3 @@
 cargo build --release
 
-docker build -t rust_example .
+podman build -t rust_example_2 .

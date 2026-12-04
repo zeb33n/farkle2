@@ -69,7 +69,6 @@ func TournamentRun() {
 		defer handlers[name].Stop()
 		stats[name] = &botStats{0, 0, 0, 0}
 	}
-
 	io := ioTournament{handlers: handlers, stats: stats}
 	core.TuiRenderTournament(bots, 0, "")
 	var roundNum int

@@ -1,3 +1,3 @@
 #!/bin/bash
 
-docker build -t python_example .
+podman build -t python_example .
