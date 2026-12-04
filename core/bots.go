@@ -17,7 +17,7 @@ type BotHandler struct {
 }
 
 func (b *BotHandler) Start() {
-	cmd := fmt.Sprintf("docker run -i --rm %s", b.Name)
+	cmd := fmt.Sprintf("podman run -i --rm %s", b.Name)
 	b.proc = exec.Command("bash", "-c", cmd)
 	var err error
 	b.in, err = b.proc.StdinPipe()

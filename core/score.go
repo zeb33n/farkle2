@@ -33,7 +33,7 @@ func Score(dice []int) (int, int, []int) {
 			scoringPositions = append(scoringPositions, positions[value]...)
 		} else if count == 3 {
 			if value == 1 {
-				score += 300
+				score += 1000
 			} else {
 				score += value * 100
 			}

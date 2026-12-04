@@ -1,11 +1,10 @@
 {
   "FinalScore": 10000,
   "BotNames": [
-    "python_example",
     "c_example",
-    "py3",
-    "rust_example"
+    "rust_example",
+    "rust_example_2"
   ],
-  "FirstTo": 50
+  "FirstTo": 1000
 }
   

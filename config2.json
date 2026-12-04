@@ -2,7 +2,7 @@
   "FinalScore": 1,
   "TourType": 1,
   "Bots": [
-    "python_example"
+    "c_example",
   ]
 }
   
