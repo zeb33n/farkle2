@@ -1,6 +1,7 @@
 package main
 
 import (
+	"github.com/zeb33n/farkle2/cgi"
 	"github.com/zeb33n/farkle2/cli"
 	"github.com/zeb33n/farkle2/client"
 	"github.com/zeb33n/farkle2/core"
@@ -57,12 +58,17 @@ func main() {
 	clientCmd.Help = "connect to the server over a unix socket"
 	clientCmd.Run = client.ClientRun
 
+	var cgiCmd cli.Command
+	cgiCmd.Name = "cgi"
+	cgiCmd.Help = "run as a webapp using common gateway interface"
+	cgiCmd.Run = cgi.CgiRun
+
 	// app
 	var app cli.App
 	app.Name = "Farkle [::]"
 	app.Help = `A multiplayer Dice game!
 USAGE: farkle2 [command] [options]`
-	app.Commands = &[]cli.Command{localCmd, serverCmd, clientCmd, tournamentCmd}
+	app.Commands = &[]cli.Command{localCmd, serverCmd, clientCmd, tournamentCmd, cgiCmd}
 
 	cli.CliRun(&app)
 }
