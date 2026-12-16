@@ -23,7 +23,7 @@ type Game struct {
 	IO inputOutput
 }
 
-func (g *Game) passTurn(gamestate *GameState) {
+func (g *Game) PassTurn(gamestate *GameState) {
 	gamestate.CurrentPlayer++
 	if gamestate.CurrentPlayer == len(gamestate.Players) {
 		gamestate.CurrentPlayer = 0
@@ -33,7 +33,7 @@ func (g *Game) passTurn(gamestate *GameState) {
 	g.IO.OutputTurnChange(gamestate)
 }
 
-func (g *Game) takeTurn(gamestate *GameState) {
+func (g *Game) TakeTurn(gamestate *GameState) {
 	for i := range gamestate.Dice {
 		gamestate.Dice[i] = rand.Intn(6) + 1
 	}
@@ -45,14 +45,14 @@ func (g *Game) takeTurn(gamestate *GameState) {
 	gamestate.Dice = make([]int, numDice)
 	if roundScore == 0 {
 		gamestate.CurrentScore = 0
-		g.passTurn(gamestate)
+		g.PassTurn(gamestate)
 	}
 	if numDice == 0 {
 		gamestate.Dice = make([]int, 6)
 	}
 }
 
-func checkForWinner(players []Player, finalscore int) string {
+func CheckForWinner(players []Player, finalscore int) string {
 	for _, player := range players {
 		if player.Score >= finalscore {
 			return player.Name
@@ -76,18 +76,18 @@ func (g *Game) RunGame(splayers *map[string]bool, finalscore int) string {
 	}
 	g.IO.OutputTurnChange(gamestate)
 	winner := ""
-	for ; winner == ""; winner = checkForWinner(gamestate.Players, finalscore) {
+	for ; winner == ""; winner = CheckForWinner(gamestate.Players, finalscore) {
 		msg := g.IO.AwaitInputPlayer(
 			gamestate.Players[gamestate.CurrentPlayer].Name,
 			gamestate,
 		)
 		switch msg {
 		case ROLL:
-			g.takeTurn(gamestate)
+			g.TakeTurn(gamestate)
 		case BANK:
 			gamestate.Players[gamestate.CurrentPlayer].Score += gamestate.CurrentScore
-			g.passTurn(gamestate)
-			g.takeTurn(gamestate)
+			g.PassTurn(gamestate)
+			g.TakeTurn(gamestate)
 		}
 	}
 	return winner
