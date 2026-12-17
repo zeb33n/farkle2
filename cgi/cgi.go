@@ -167,7 +167,8 @@ func getHtmlFrameGame(gs *core.GameState) string {
 <hr>
 <p id="current-player">Current Player: <span class="current-player-name">%s</span></p>
 <p id="dice">%s</p>
-<p id="roll-score-line">Roll Score: <span class="score roll-score">%d</span></p><p id="current-score-line">Current Score: <span class="score current-score">%d</span></p>
+<p id="roll-score-line">Roll Score: <span class="score roll-score">%d</span></p>
+<p id="current-score-line">Current Score: <span class="score current-score">%d</span></p>
 <p id="turn-btns">
     <a href="%s/roll?%s" class="turn-btn roll-btn">🎲 Roll</a>
     <a href="%s/bank?%s" class="turn-btn bank-btn">🏦 Bank</a>
@@ -180,12 +181,12 @@ func getHtmlFrameGame(gs *core.GameState) string {
 		roll,
 		gs.RoundScore,
 		gs.CurrentScore,
+		os.Getenv("SCRIPT_NAME"),
+		encodeGamestate(gs),
+		os.Getenv("SCRIPT_NAME"),
+		encodeGamestate(gs),
+		os.Getenv("SCRIPT_NAME"),
 		players,
-		os.Getenv("SCRIPT_NAME"),
-		encodeGamestate(gs),
-		os.Getenv("SCRIPT_NAME"),
-		encodeGamestate(gs),
-		os.Getenv("SCRIPT_NAME"),
 	)
 }
 
