@@ -18,7 +18,7 @@ var HEADER = `
     <meta name="color-scheme" content="dark light">
     <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;text y=%22.9em%22 x=%22-0.2em%22 font-size=%22100%22&gt;🎲&lt;/text&gt;&lt;/svg&gt;">
     <meta name="theme-color" content="#fafafa">
-    <title>🎲 Farkle</title>
+    <title>Farkle 🎲</title>
     <style>
     body {
                 font-family: sans-serif;
@@ -83,7 +83,6 @@ func parseCgiInput() (error, Input) {
 }
 
 func getHtmlFrameGame(gs *core.GameState) string {
-	fmt.Println(HEADER)
 	roll := ""
 	for i, die := range gs.Dice {
 		if slices.Contains(gs.ScoringDice, i) {
@@ -121,7 +120,6 @@ func getHtmlFrameGame(gs *core.GameState) string {
 }
 
 func getHtmlFrameLobby(ps []string) string {
-	fmt.Println(HEADER)
 	players := ""
 	for _, p := range ps {
 		players += fmt.Sprintf("<p>%s</p>\n", p)
@@ -219,6 +217,7 @@ func CgiRun() {
 	io := ioCgi{}
 	game := core.Game{IO: &io}
 	fmt.Println("Content-Type: text/html\r\n")
+	fmt.Println(HEADER)
 	err, input := parseCgiInput()
 	if err != nil {
 		fmt.Println("CGI ERROR:", err)
