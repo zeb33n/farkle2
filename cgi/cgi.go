@@ -103,6 +103,13 @@ var HEADER = `
             font-weight: bold;
             font-size: 1.2em;
         }
+        #myInput {
+            font-size: 1.2em;
+        }
+        li {
+          line-height: 1.6em;
+          list-style-type: upper-roman;
+        }
     </style>
 </head>
 `
@@ -172,9 +179,9 @@ func getHtmlFrameGame(gs *core.GameState) string {
 <p id="roll-score-line">Roll Score: <span class="score roll-score">%d</span></p>
 <p id="current-score-line">Current Score: <span class="score current-score">%d</span></p>
 <p id="turn-btns">
-    <a href="%s/roll?%s" class="turn-btn roll-btn">🎲 Roll</a>
-    <a href="%s/bank?%s" class="turn-btn bank-btn">🏦 Bank</a>
-    <a href="%s" class="turn-btn restart-btn">↩️ Restart</a>
+    <a href="%s/roll?%s" class="turn-btn roll-btn" accesskey="r">🎲 Roll</a>
+    <a href="%s/bank?%s" class="turn-btn bank-btn" accesskey="b">🏦 Bank</a>
+    <a href="%s" class="turn-btn restart-btn" accesskey="q">↩️ Restart</a>
 </p>
 <hr>
 %s
@@ -195,7 +202,7 @@ func getHtmlFrameGame(gs *core.GameState) string {
 func getHtmlFrameLobby(ps []string) string {
 	players := ""
 	for _, p := range ps {
-		players += fmt.Sprintf("<p>%s</p>\n", p)
+		players += fmt.Sprintf("<li>%s</li>\n", p)
 	}
 	var splayers string
 	if len(ps) != 0 {
@@ -204,10 +211,16 @@ func getHtmlFrameLobby(ps []string) string {
 		splayers = ""
 	}
 	return fmt.Sprintf(
-		`%s
+		`
+<h1>🎲🎲🎲 Farkle 🎲🎲🎲</h1>
+<hr>
+<h2>Enter Player Names</h2>
+<ol>
+%s
+</ol>
 
-<input id="myInput" placeholder="type something, e.g. zeb" />
-<a href="%s/ready?%s">ready</a>
+<input id="myInput" placeholder="Type something, e.g. zeb" />
+<a href="%s/ready?%s" class="turn-btn" accesskey="r">▶️ Ready</a>
 
 <script>
   document.getElementById("myInput").addEventListener("keydown", (e) => {
