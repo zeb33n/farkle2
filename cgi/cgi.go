@@ -12,6 +12,8 @@ import (
 )
 
 var HEADER = `
+<!doctype html>
+<html lang="en-gb">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,20 +22,93 @@ var HEADER = `
     <meta name="theme-color" content="#fafafa">
     <title>Farkle 🎲</title>
     <style>
-    body {
-                font-family: sans-serif;
-                font-size: 1rem;
-                background-color: #29264d;
-                color: #dfded9;
+        body {
+            font-family: sans-serif;
+            background-color: #29264d;
+            color: #dfded9;
+        }
+        @media only screen and (min-width: 51rem) {
+            body {
+                width: 50rem;
+                margin: auto;
+                font-size: 2rem;
+                letter-spacing: 0.3px;
+                line-height: 1.3em;
+            }
         }
         h2 {
-                letter-spacing: 1px;
-                margin-top: 2em;
-                color: #eeeeee;
+            margin-top: 2em;
+            color: #eeeeee;
         }
         h1 {
-                letter-spacing: 1px;
-                color: #eeeeee;
+            color: #eeeeee;
+            margin-top: 1em;
+            margin-bottom: 1em;
+            text-align: center;
+        }
+        hr {
+            margin-top: 2em;
+            margin-bottom: 2em;
+        }
+        #turn-btns {
+            margin-top: 2em;
+            text-align: center;
+        }
+        a.turn-btn {
+            border: 4em solid;
+            border-width: 5px;
+            border-radius: 1em;
+            padding: 0.5em;
+            background-color: #300030;
+            text-decoration: none;
+            margin-right: 1em;
+            margin-left: 1em;
+        }
+        a.roll-btn {
+            color: orange;
+        }
+        a.bank-btn {
+            color: aqua;
+        }
+        a.restart-btn {
+            color: mediumvioletred;
+        }
+        #dice {
+            font-size: 2.5em;
+            text-align: center;
+        }
+        #roll-score {
+            font-size: 1.25em;
+        }
+        span.current-player-name {
+            font-weight: bold;
+        }
+        span.die {
+            border: 2em solid;
+            border-width: 5px;
+            border-radius: 0.1em;
+            padding-right: 0.3em;
+            padding-left: 0.3em;
+            background-color: #dfded9;
+            color: black;
+            border-color: #dfded9;
+            margin-right: 0.1em;
+            margin-left: 0.1em;
+        }
+        span.scoring {
+            box-shadow: 0 0 0.2em 0.1em gold;
+        }
+        span.score {
+            font-family: monospace;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        #myInput {
+            font-size: 1.2em;
+        }
+        li {
+          line-height: 1.6em;
+          list-style-type: upper-roman;
         }
     </style>
 </head>
@@ -86,43 +161,48 @@ func getHtmlFrameGame(gs *core.GameState) string {
 	roll := ""
 	for i, die := range gs.Dice {
 		if slices.Contains(gs.ScoringDice, i) {
-			roll += fmt.Sprintf("<b>%d</b> ", die)
+			roll += fmt.Sprintf("<span class=\"die scoring\">%d</span>", die)
 		} else {
-			roll += fmt.Sprintf("%d ", die)
+			roll += fmt.Sprintf("<span class=\"die\">%d</span>", die)
 		}
 	}
 
 	players := ""
 	for _, e := range gs.Players {
-		players += fmt.Sprintf("<p>%s: %d</p>\n", e.Name, e.Score)
+		players += fmt.Sprintf("<p class=\"name-score\"><span class=\"name\">%s</span>: <span class=\"score\">%d</span></p>\n", e.Name, e.Score)
 	}
 	return fmt.Sprintf(`
-<p>Current Player %s</p>
-<p>%s</p>
-<p>Roll Score %d Current Score %d</p>
+<h1>🎲🎲🎲 Farkle 🎲🎲🎲</h1>
+<hr>
+<p id="current-player">Current Player: <span class="current-player-name">%s</span></p>
+<p id="dice">%s</p>
+<p id="roll-score-line">Roll Score: <span class="score roll-score">%d</span></p>
+<p id="current-score-line">Current Score: <span class="score current-score">%d</span></p>
+<p id="turn-btns">
+    <a href="%s/roll?%s" class="turn-btn roll-btn" accesskey="r">🎲 Roll</a>
+    <a href="%s/bank?%s" class="turn-btn bank-btn" accesskey="b">🏦 Bank</a>
+    <a href="%s" class="turn-btn restart-btn" accesskey="q">↩️ Restart</a>
+</p>
+<hr>
 %s
-<p>
-    <a href="%s/roll?%s">roll</a>
-    <a href="%s/bank?%s">bank</a>
-    <a href="%s">restart</a>
-</p>`,
+`,
 		gs.Players[gs.CurrentPlayer].Name,
 		roll,
 		gs.RoundScore,
 		gs.CurrentScore,
+		os.Getenv("SCRIPT_NAME"),
+		encodeGamestate(gs),
+		os.Getenv("SCRIPT_NAME"),
+		encodeGamestate(gs),
+		os.Getenv("SCRIPT_NAME"),
 		players,
-		os.Getenv("SCRIPT_NAME"),
-		encodeGamestate(gs),
-		os.Getenv("SCRIPT_NAME"),
-		encodeGamestate(gs),
-		os.Getenv("SCRIPT_NAME"),
 	)
 }
 
 func getHtmlFrameLobby(ps []string) string {
 	players := ""
 	for _, p := range ps {
-		players += fmt.Sprintf("<p>%s</p>\n", p)
+		players += fmt.Sprintf("<li>%s</li>\n", p)
 	}
 	var splayers string
 	if len(ps) != 0 {
@@ -131,10 +211,16 @@ func getHtmlFrameLobby(ps []string) string {
 		splayers = ""
 	}
 	return fmt.Sprintf(
-		`%s
+		`
+<h1>🎲🎲🎲 Farkle 🎲🎲🎲</h1>
+<hr>
+<h2>Enter Player Names</h2>
+<ol>
+%s
+</ol>
 
-<input id="myInput" placeholder="type something, e.g. zeb" />
-<a href="%s/ready?%s">ready</a>
+<input id="myInput" placeholder="Type something, e.g. zeb" />
+<a href="%s/ready?%s" class="turn-btn" accesskey="r">▶️ Ready</a>
 
 <script>
   document.getElementById("myInput").addEventListener("keydown", (e) => {
