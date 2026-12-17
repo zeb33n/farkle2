@@ -24,12 +24,17 @@ var HEADER = `
     <style>
         body {
             font-family: sans-serif;
-            font-size: 2rem;
             background-color: #29264d;
             color: #dfded9;
-            line-height: 1.2em;
-            width: 50rem;
-            margin: auto;
+        }
+        @media only screen and (min-width: 51rem) {
+            body {
+                width: 50rem;
+                margin: auto;
+                font-size: 2rem;
+                letter-spacing: 0.3px;
+                line-height: 1.3em;
+            }
         }
         h2 {
             margin-top: 2em;
