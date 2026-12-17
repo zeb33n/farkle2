@@ -92,6 +92,8 @@ var HEADER = `
             background-color: #dfded9;
             color: black;
             border-color: #dfded9;
+            margin-right: 0.1em;
+            margin-left: 0.1em;
         }
         span.scoring {
             box-shadow: 0 0 0.2em 0.1em gold;
